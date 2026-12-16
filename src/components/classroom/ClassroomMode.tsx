@@ -239,46 +239,42 @@ export const ClassroomMode: React.FC<ClassroomModeProps> = ({ lesson }) => {
   return (
     <div
       ref={rootRef}
-      className={`w-full ${
-        isFullscreen ? 'bg-slate-950 p-5 overflow-y-auto min-h-screen' : ''
+      className={`w-full flex flex-col overflow-hidden ${
+        isFullscreen
+          ? 'bg-slate-950 h-screen'
+          : 'h-[calc(100dvh-4rem)] md:h-[calc(100dvh-5rem)]'
       }`}
     >
-      <div className="max-w-[1640px] mx-auto px-4 md:px-6 xl:px-8 py-5 md:py-6 space-y-5">
-        {/* Top Compact Lesson Banner */}
-        <div className="flex flex-wrap items-end justify-between gap-3">
-          <div className="space-y-1">
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-sky-500/15 border border-sky-400/30 text-sky-300 text-xs md:text-sm font-bold">
-                {lesson.targetGrade}
-              </span>
-              <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-amber-500/15 border border-amber-400/30 text-amber-300 text-xs md:text-sm font-bold">
-                <Sparkles className="w-3.5 h-3.5" />
-                전체 {lesson.transcript.length}문장 · 핵심 문법{' '}
-                {coreGrammarLines.length}문장
+      <div className="max-w-[1280px] w-full mx-auto px-3 md:px-6 py-3 flex-1 min-h-0 flex flex-col gap-3">
+        {/* Top Fixed Video + Controls Area */}
+        <div className="shrink-0 space-y-2">
+          {/* Compact Lesson Title Bar */}
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div className="flex flex-wrap items-center gap-2 min-w-0">
+              <h1 className="text-sm md:text-lg font-extrabold text-white tracking-tight truncate">
+                {lesson.title}
+              </h1>
+              <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-amber-500/15 border border-amber-400/30 text-amber-300 text-[11px] font-bold shrink-0">
+                <Sparkles className="w-3 h-3" />
+                전체 {lesson.transcript.length}문장 · 핵심 {coreGrammarLines.length}
               </span>
             </div>
-            <h1 className="text-2xl md:text-3xl font-extrabold text-white tracking-tight">
-              {lesson.title}
-            </h1>
+
+            <div className="hidden xl:flex items-center gap-1.5 text-[11px] text-slate-400 bg-slate-900/80 border border-slate-800 px-2.5 py-1 rounded-lg">
+              <Keyboard className="w-3.5 h-3.5 text-sky-400" />
+              <span>
+                <strong className="text-slate-200">1·2·3</strong> 보기 ·{' '}
+                <strong className="text-slate-200">Space</strong> 재생 ·{' '}
+                <strong className="text-slate-200">L</strong> 연속/반복 ·{' '}
+                <strong className="text-slate-200">R</strong> 다시 ·{' '}
+                <strong className="text-slate-200">M</strong> 음소거 ·{' '}
+                <strong className="text-slate-200">↑/↓</strong> 이동
+              </span>
+            </div>
           </div>
 
-          <div className="hidden 2xl:flex items-center gap-2 text-xs text-slate-400 bg-slate-900/80 border border-slate-800 px-3.5 py-2 rounded-xl">
-            <Keyboard className="w-4 h-4 text-sky-400" />
-            <span>
-              단축키: <strong className="text-slate-200">1·2·3</strong> 보기단계 ·{' '}
-              <strong className="text-slate-200">Space</strong> 재생 ·{' '}
-              <strong className="text-slate-200">L</strong> 연속/반복 ·{' '}
-              <strong className="text-slate-200">R</strong> 다시듣기 ·{' '}
-              <strong className="text-slate-200">M</strong> 더빙음소거 ·{' '}
-              <strong className="text-slate-200">↑/↓</strong> 문장이동
-            </span>
-          </div>
-        </div>
-
-        {/* Main 2-Column Big-Screen Classroom Stage */}
-        <div className="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
-          {/* Left Sticky Video + Controls Column */}
-          <div className="xl:col-span-6 xl:sticky xl:top-24 space-y-4">
+          {/* Centered Fixed Video Frame (compact height so video + transcript are always visible together) */}
+          <div className="max-w-[360px] sm:max-w-[440px] lg:max-w-[480px] mx-auto w-full">
             <YouTubeStage
               containerRef={player.containerRef}
               videoId={lesson.youtubeId}
@@ -292,88 +288,82 @@ export const ClassroomMode: React.FC<ClassroomModeProps> = ({ lesson }) => {
               muted={muted}
               playerError={player.playerError}
               onSeek={player.seekTo}
+              compact
               hideIframe={showQuizModal}
             />
-
-            <ClassroomControls
-              isPlaying={player.isPlaying}
-              playbackMode={playbackMode}
-              playbackSpeed={playbackSpeed}
-              muted={muted}
-              volume={volume}
-              ytMutedByBrowser={player.ytMutedByBrowser}
-              isFullscreen={isFullscreen}
-              quizCount={lesson.quizzes.length}
-              onTogglePlay={player.togglePlay}
-              onReplayCurrentLine={handleReplayCurrentLine}
-              onChangePlaybackMode={handleChangePlaybackMode}
-              onChangeSpeed={setPlaybackSpeed}
-              onToggleMute={() => setMuted((v) => !v)}
-              onChangeVolume={(nextVol) => {
-                setVolume(nextVol);
-                if (nextVol > 0 && muted) setMuted(false);
-                if (nextVol === 0 && !muted) setMuted(true);
-              }}
-              onForceUnmute={() => {
-                setMuted(false);
-                setVolume(100);
-                player.forceUnmute();
-              }}
-              onOpenQuiz={() => {
-                player.pause();
-                setShowQuizModal(true);
-              }}
-              onToggleFullscreen={handleToggleFullscreen}
-            />
-
-            {/* Quick Jump Chips for Core Grammar Sentences */}
-            {coreGrammarLines.length > 0 && (
-              <div className="rounded-2xl bg-slate-900/90 border border-slate-800 p-4 space-y-2.5">
-                <div className="flex items-center justify-between text-xs md:text-sm font-extrabold text-amber-300">
-                  <span className="inline-flex items-center gap-1.5">
-                    <Sparkles className="w-4 h-4" />
-                    핵심 문법 문장 바로가기
-                  </span>
-                  <span className="text-slate-400 font-normal text-xs">
-                    클릭 즉시 해당 문장으로 이동
-                  </span>
-                </div>
-                <div className="flex flex-wrap gap-2">
-                  {coreGrammarLines.map((line, idx) => {
-                    const isCurrent = activeLine?.id === line.id;
-                    return (
-                      <button
-                        key={line.id}
-                        type="button"
-                        onClick={() => handleSelectLine(line)}
-                        className={`px-3 py-1.5 rounded-xl text-xs md:text-sm font-bold border transition ${
-                          isCurrent
-                            ? 'bg-amber-400 border-amber-300 text-slate-950 shadow'
-                            : 'bg-slate-950 border-slate-700 text-slate-200 hover:border-amber-400/60 hover:text-amber-200'
-                        }`}
-                      >
-                        #{idx + 1} {line.grammarTag || '핵심 문법'}
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
-            )}
           </div>
 
-          {/* Right Synchronized Full Transcript Column */}
-          <div className="xl:col-span-6">
-            <InteractiveTranscriptList
-              lines={lesson.transcript}
-              activeLineId={activeLine?.id ?? null}
-              isPlaying={player.isPlaying}
-              subtitleStage={subtitleStage}
-              playbackMode={playbackMode}
-              onChangeStage={setSubtitleStage}
-              onSelectLine={handleSelectLine}
-              largeScreen
-            />
-          </div>
+          <ClassroomControls
+            isPlaying={player.isPlaying}
+            playbackMode={playbackMode}
+            playbackSpeed={playbackSpeed}
+            muted={muted}
+            volume={volume}
+            ytMutedByBrowser={player.ytMutedByBrowser}
+            isFullscreen={isFullscreen}
+            quizCount={lesson.quizzes.length}
+            onTogglePlay={player.togglePlay}
+            onReplayCurrentLine={handleReplayCurrentLine}
+            onChangePlaybackMode={handleChangePlaybackMode}
+            onChangeSpeed={setPlaybackSpeed}
+            onToggleMute={() => setMuted((v) => !v)}
+            onChangeVolume={(nextVol) => {
+              setVolume(nextVol);
+              if (nextVol > 0 && muted) setMuted(false);
+              if (nextVol === 0 && !muted) setMuted(true);
+            }}
+            onForceUnmute={() => {
+              setMuted(false);
+              setVolume(100);
+              player.forceUnmute();
+            }}
+            onOpenQuiz={() => {
+              player.pause();
+              setShowQuizModal(true);
+            }}
+            onToggleFullscreen={handleToggleFullscreen}
+          />
+
+          {/* Single-line horizontal scrollable Core Grammar Quick Jump Chips */}
+          {coreGrammarLines.length > 0 && (
+            <div className="flex items-center gap-2 overflow-x-auto pb-1">
+              <span className="inline-flex items-center gap-1 text-xs font-extrabold text-amber-300 shrink-0">
+                <Sparkles className="w-3.5 h-3.5" />
+                핵심 문법:
+              </span>
+              {coreGrammarLines.map((line, idx) => {
+                const isCurrent = activeLine?.id === line.id;
+                return (
+                  <button
+                    key={line.id}
+                    type="button"
+                    onClick={() => handleSelectLine(line)}
+                    className={`shrink-0 px-2.5 py-1 rounded-lg text-xs font-bold border transition ${
+                      isCurrent
+                        ? 'bg-amber-400 border-amber-300 text-slate-950 shadow'
+                        : 'bg-slate-900 border-slate-700 text-slate-200 hover:border-amber-400/60 hover:text-amber-200'
+                    }`}
+                  >
+                    #{idx + 1} {line.grammarTag || '핵심 문법'}
+                  </button>
+                );
+              })}
+            </div>
+          )}
+        </div>
+
+        {/* Bottom Independently Scrolling Transcript List */}
+        <div className="flex-1 min-h-0">
+          <InteractiveTranscriptList
+            lines={lesson.transcript}
+            activeLineId={activeLine?.id ?? null}
+            isPlaying={player.isPlaying}
+            subtitleStage={subtitleStage}
+            playbackMode={playbackMode}
+            onChangeStage={setSubtitleStage}
+            onSelectLine={handleSelectLine}
+            largeScreen
+          />
         </div>
       </div>
 

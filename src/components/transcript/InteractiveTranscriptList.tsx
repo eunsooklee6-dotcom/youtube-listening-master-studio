@@ -34,6 +34,8 @@ interface InteractiveTranscriptListProps {
   heardLineIds?: Set<string>;
   /** Homework Step 1: keeps view in Blur stage (with per-line eye peek) */
   homeworkListeningMode?: boolean;
+  /** Optional custom scroll area height class */
+  scrollAreaClassName?: string;
 }
 
 const HIGHLIGHT_STYLES: Record<
@@ -179,6 +181,7 @@ export const InteractiveTranscriptList: React.FC<
   largeScreen = true,
   heardLineIds,
   homeworkListeningMode = false,
+  scrollAreaClassName = 'flex-1 min-h-0',
 }) => {
   const scrollContainerRef = useRef<HTMLDivElement | null>(null);
   const itemRefs = useRef<Map<string, HTMLDivElement>>(new Map());
@@ -235,7 +238,7 @@ export const InteractiveTranscriptList: React.FC<
   return (
     <section className="rounded-3xl bg-slate-900/95 border border-slate-800 shadow-2xl flex flex-col overflow-hidden h-full">
       {/* Sticky Header: 3-Stage Toggle + Filters + Auto-Scroll */}
-      <div className="p-3.5 md:p-4 bg-slate-950/90 border-b border-slate-800 space-y-3">
+      <div className="shrink-0 p-3 md:p-3.5 bg-slate-950/90 border-b border-slate-800 space-y-2.5">
         {/* 3-Stage Viewing Toggle (or Homework Step 1 Focus Header) */}
         {homeworkListeningMode ? (
           <div className="flex flex-wrap items-center justify-between gap-2 px-3 py-2 rounded-xl bg-sky-500/10 border border-sky-400/30 text-xs md:text-sm">
@@ -346,7 +349,7 @@ export const InteractiveTranscriptList: React.FC<
       {/* Scrollable Chronological Script List */}
       <div
         ref={scrollContainerRef}
-        className="relative flex-1 overflow-y-auto p-3.5 md:p-5 space-y-3 max-h-[68vh] xl:max-h-[76vh]"
+        className={`relative overflow-y-auto p-3.5 md:p-4 space-y-2.5 ${scrollAreaClassName}`}
       >
         {visibleLines.length === 0 && (
           <div className="py-12 text-center text-slate-400">
