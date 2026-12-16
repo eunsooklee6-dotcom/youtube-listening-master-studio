@@ -1,4 +1,5 @@
 import { FRIENDS_HALLOWEEN_PRESET } from '../data/friendsHalloweenPreset';
+import { FRIENDS_KATIE_PRESET } from '../data/friendsKatiePreset';
 import type {
   GrammarHighlight,
   LessonData,
@@ -430,6 +431,7 @@ export function decompressFromUri(input: string): string | null {
  */
 export const BUILTIN_PRESETS: Record<string, LessonData> = {
   'friends-halloween': FRIENDS_HALLOWEEN_PRESET,
+  'friends-katie': FRIENDS_KATIE_PRESET,
 };
 
 /**

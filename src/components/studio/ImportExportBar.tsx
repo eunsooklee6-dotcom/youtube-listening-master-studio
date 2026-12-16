@@ -2,6 +2,7 @@ import React, { useRef } from 'react';
 import { Download, RotateCcw, Upload } from 'lucide-react';
 import type { LessonData } from '../../types/lesson';
 import { exportLessonAsJsonFile, parseLessonJson } from '../../utils/lessonStorage';
+import { FRIENDS_KATIE_PRESET } from '../../data/friendsKatiePreset';
 
 interface ImportExportBarProps {
   lesson: LessonData;
@@ -79,7 +80,22 @@ export const ImportExportBar: React.FC<ImportExportBarProps> = ({
         title="프렌즈 할로윈 기본 프리셋 데이터로 되돌리기"
       >
         <RotateCcw className="w-4 h-4 text-amber-400" />
-        <span>프렌즈 기본 프리셋 복원</span>
+        <span>프렌즈 할로윈</span>
+      </button>
+
+      <button
+        type="button"
+        onClick={() =>
+          onLoadLesson(
+            { ...FRIENDS_KATIE_PRESET, updatedAt: new Date().toISOString() },
+            '프렌즈 케이티 편(The Girl Who Hits Joey) 프리셋을 불러왔습니다!'
+          )
+        }
+        className="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-slate-300 font-semibold text-sm border border-slate-700 transition"
+        title="프렌즈 케이티(조이를 때리는 여자친구) 프리셋 불러오기"
+      >
+        <RotateCcw className="w-4 h-4 text-sky-400" />
+        <span>프렌즈 케이티</span>
       </button>
     </div>
   );
