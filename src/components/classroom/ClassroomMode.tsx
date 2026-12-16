@@ -9,6 +9,7 @@ import type {
 } from '../../types/lesson';
 import { useYouTubePlayer } from '../../hooks/useYouTubePlayer';
 import { YouTubeStage } from '../player/YouTubeStage';
+import { CurrentLineBanner } from '../player/CurrentLineBanner';
 import { ClassroomControls } from './ClassroomControls';
 import { QuizPreviewModal } from './QuizPreviewModal';
 import { InteractiveTranscriptList } from '../transcript/InteractiveTranscriptList';
@@ -277,8 +278,14 @@ export const ClassroomMode: React.FC<ClassroomModeProps> = ({ lesson }) => {
 
         {/* Main 2-Column Big-Screen Classroom Stage */}
         <div className="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
-          {/* Left Sticky Video + Controls Column */}
-          <div className="xl:col-span-6 xl:sticky xl:top-24 space-y-4">
+          {/* Left Sticky Current Line + Video + Controls Column */}
+          <div className="xl:col-span-6 xl:sticky xl:top-24 space-y-3.5">
+            <CurrentLineBanner
+              line={activeLine}
+              subtitleStage={subtitleStage}
+              isPlaying={player.isPlaying}
+            />
+
             <YouTubeStage
               containerRef={player.containerRef}
               videoId={lesson.youtubeId}

@@ -31,6 +31,7 @@ import type {
 } from '../../types/lesson';
 import { useYouTubePlayer } from '../../hooks/useYouTubePlayer';
 import { YouTubeStage } from '../player/YouTubeStage';
+import { CurrentLineBanner } from '../player/CurrentLineBanner';
 import { InteractiveTranscriptList } from '../transcript/InteractiveTranscriptList';
 import { HomeworkQuizStep } from './HomeworkQuizStep';
 import {
@@ -969,10 +970,18 @@ export const HomeworkMode: React.FC<HomeworkModeProps> = ({ lesson }) => {
         <div
           className={
             step === 1
-              ? 'xl:col-span-6 xl:sticky xl:top-24 space-y-4'
+              ? 'xl:col-span-6 xl:sticky xl:top-24 space-y-3.5'
               : 'max-w-3xl mx-auto w-full space-y-3'
           }
         >
+          {step === 1 && (
+            <CurrentLineBanner
+              line={activeLine}
+              subtitleStage={1}
+              isPlaying={player.isPlaying}
+            />
+          )}
+
           <YouTubeStage
             containerRef={player.containerRef}
             videoId={lesson.youtubeId}
