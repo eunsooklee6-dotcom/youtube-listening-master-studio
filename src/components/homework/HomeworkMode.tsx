@@ -963,11 +963,11 @@ export const HomeworkMode: React.FC<HomeworkModeProps> = ({ lesson }) => {
         <div
           className={
             step === 1
-              ? 'sticky top-16 md:top-20 z-30 bg-slate-950/95 backdrop-blur-md pt-1 pb-3 border-b border-slate-800/80'
+              ? 'sticky top-16 md:top-20 z-30 bg-slate-950/95 backdrop-blur-md pt-1 pb-2 border-b border-slate-800/80'
               : ''
           }
         >
-          <div className="max-w-[360px] sm:max-w-[440px] lg:max-w-[480px] mx-auto w-full space-y-2">
+          <div className="max-w-[300px] sm:max-w-[340px] lg:max-w-[380px] mx-auto w-full space-y-1.5">
             <YouTubeStage
               containerRef={player.containerRef}
               videoId={lesson.youtubeId}
@@ -1072,9 +1072,27 @@ export const HomeworkMode: React.FC<HomeworkModeProps> = ({ lesson }) => {
               </div>
             </div>
           </div>
+          </div>
+        </div>
 
-          {/* Step 1: 1교시 Certification Progress & Submit Card */}
-          {step === 1 && (
+        {/* Step 1 Below Video: Independently Scrolling Transcript + 1교시 Certification Card */}
+        {step === 1 && (
+          <div className="max-w-5xl mx-auto w-full space-y-4">
+            <InteractiveTranscriptList
+              lines={lesson.transcript}
+              activeLineId={activeLine?.id ?? null}
+              isPlaying={player.isPlaying}
+              subtitleStage={1}
+              playbackMode={playbackMode}
+              onChangeStage={() => {}}
+              onSelectLine={handleSelectLine}
+              largeScreen={false}
+              heardLineIds={heardLineIds}
+              homeworkListeningMode
+              scrollAreaClassName="max-h-[44dvh]"
+            />
+
+            {/* 1교시 Certification Progress & Submit Card */}
             <div
               className={`rounded-2xl p-4 md:p-5 border-2 space-y-3.5 transition ${
                 session1Done
@@ -1141,7 +1159,6 @@ export const HomeworkMode: React.FC<HomeworkModeProps> = ({ lesson }) => {
                 </div>
               </div>
 
-              {/* 1교시 Certification Submit Button */}
               {!session1Done ? (
                 <div className="space-y-2.5">
                   <button
@@ -1166,7 +1183,6 @@ export const HomeworkMode: React.FC<HomeworkModeProps> = ({ lesson }) => {
                     </span>
                   </button>
 
-                  {/* Cross-device Session 2 continuation helper */}
                   <div className="flex justify-end">
                     <button
                       type="button"
@@ -1213,26 +1229,6 @@ export const HomeworkMode: React.FC<HomeworkModeProps> = ({ lesson }) => {
                 </div>
               )}
             </div>
-          )}
-        </div>
-        </div>
-
-        {/* Step 1 Below Video: 1교시 Certification Card + Independently Scrolling Transcript */}
-        {step === 1 && (
-          <div className="max-w-5xl mx-auto w-full space-y-4">
-            <InteractiveTranscriptList
-              lines={lesson.transcript}
-              activeLineId={activeLine?.id ?? null}
-              isPlaying={player.isPlaying}
-              subtitleStage={1}
-              playbackMode={playbackMode}
-              onChangeStage={() => {}}
-              onSelectLine={handleSelectLine}
-              largeScreen={false}
-              heardLineIds={heardLineIds}
-              homeworkListeningMode
-              scrollAreaClassName="max-h-[48dvh]"
-            />
           </div>
         )}
       </div>

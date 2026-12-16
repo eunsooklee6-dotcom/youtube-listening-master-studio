@@ -237,21 +237,21 @@ export const InteractiveTranscriptList: React.FC<
 
   return (
     <section className="rounded-3xl bg-slate-900/95 border border-slate-800 shadow-2xl flex flex-col overflow-hidden h-full">
-      {/* Sticky Header: 3-Stage Toggle + Filters + Auto-Scroll */}
-      <div className="shrink-0 p-3 md:p-3.5 bg-slate-950/90 border-b border-slate-800 space-y-2.5">
+      {/* Sticky Header: Compact 3-Stage Toggle + Filters + Auto-Scroll */}
+      <div className="shrink-0 px-3 py-2 bg-slate-950/90 border-b border-slate-800 space-y-1.5">
         {/* 3-Stage Viewing Toggle (or Homework Step 1 Focus Header) */}
         {homeworkListeningMode ? (
-          <div className="flex flex-wrap items-center justify-between gap-2 px-3 py-2 rounded-xl bg-sky-500/10 border border-sky-400/30 text-xs md:text-sm">
-            <span className="font-extrabold text-sky-200 flex items-center gap-2">
-              <EyeOff className="w-4 h-4 text-sky-400 shrink-0" />
+          <div className="flex flex-wrap items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg bg-sky-500/10 border border-sky-400/30 text-xs">
+            <span className="font-extrabold text-sky-200 flex items-center gap-1.5">
+              <EyeOff className="w-3.5 h-3.5 text-sky-400 shrink-0" />
               과제 1단계 · 집중 듣기 (자막 블러 모드)
             </span>
-            <span className="text-slate-300">
-              문장 클릭: 바로 듣기 · 👁 눈 아이콘: 해당 줄만 살짝 확인
+            <span className="text-slate-300 hidden sm:inline">
+              문장 클릭: 바로 듣기 · 👁 눈 아이콘: 해당 줄만 확인
             </span>
           </div>
         ) : (
-          <div className="grid grid-cols-3 gap-2">
+          <div className="grid grid-cols-3 gap-1.5">
             {STAGES.map((item) => {
               const active = subtitleStage === item.id;
               return (
@@ -259,7 +259,7 @@ export const InteractiveTranscriptList: React.FC<
                   key={item.id}
                   type="button"
                   onClick={() => onChangeStage(item.id)}
-                  className={`flex flex-col sm:flex-row items-center justify-center gap-1.5 px-2.5 py-2.5 md:py-3 rounded-xl font-extrabold text-xs md:text-sm lg:text-base border-2 transition-all ${
+                  className={`flex items-center justify-center gap-1.5 px-2 py-1.5 md:py-2 rounded-xl font-extrabold text-xs md:text-sm border transition-all ${
                     active
                       ? item.id === 1
                         ? 'bg-slate-800 border-slate-400 text-white shadow'
@@ -270,9 +270,6 @@ export const InteractiveTranscriptList: React.FC<
                   }`}
                 >
                   {item.icon}
-                  <span className="hidden xl:inline px-1.5 py-0.5 rounded bg-black/30 text-[11px] font-mono">
-                    {item.short}
-                  </span>
                   <span className="truncate">{item.label}</span>
                 </button>
               );
@@ -281,12 +278,12 @@ export const InteractiveTranscriptList: React.FC<
         )}
 
         {/* Sub-toolbar: Filter + Auto-Scroll + Stage 1 Hint */}
-        <div className="flex flex-wrap items-center justify-between gap-2 text-xs md:text-sm">
+        <div className="flex flex-wrap items-center justify-between gap-1.5 text-xs">
           <div className="flex flex-wrap items-center gap-1.5">
             <button
               type="button"
               onClick={() => setGrammarOnly(false)}
-              className={`px-3 py-1.5 rounded-lg font-bold transition ${
+              className={`px-2.5 py-1 rounded-lg font-bold transition ${
                 !grammarOnly
                   ? 'bg-slate-700 text-white'
                   : 'bg-slate-900 text-slate-400 hover:text-slate-200'
@@ -297,13 +294,13 @@ export const InteractiveTranscriptList: React.FC<
             <button
               type="button"
               onClick={() => setGrammarOnly(true)}
-              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg font-bold transition ${
+              className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-lg font-bold transition ${
                 grammarOnly
                   ? 'bg-amber-400 text-slate-950'
                   : 'bg-slate-900 text-amber-300 hover:bg-slate-800 border border-amber-500/25'
               }`}
             >
-              <Filter className="w-3.5 h-3.5" />
+              <Filter className="w-3 h-3" />
               <span>핵심 문법만 ({coreGrammarCount})</span>
             </button>
 
@@ -311,39 +308,34 @@ export const InteractiveTranscriptList: React.FC<
               <button
                 type="button"
                 onClick={() => setRevealedIds(new Set())}
-                className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold transition"
+                className="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold transition"
               >
-                <RotateCcw className="w-3.5 h-3.5" />
-                <span>다시 모두 가리기</span>
+                <RotateCcw className="w-3 h-3" />
+                <span>다시 가리기</span>
               </button>
             )}
           </div>
 
-          <button
-            type="button"
-            onClick={() => setAutoScroll((v) => !v)}
-            className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg font-bold border transition ${
-              autoScroll
-                ? 'bg-sky-500/15 border-sky-400/40 text-sky-200'
-                : 'bg-slate-900 border-slate-800 text-slate-400 hover:text-slate-200'
-            }`}
-          >
-            <ArrowDownCircle className="w-4 h-4" />
-            <span>자동 스크롤 {autoScroll ? 'ON' : 'OFF'}</span>
-          </button>
-        </div>
-
-        {/* Helpful contextual guide banner */}
-        {subtitleStage === 1 && !homeworkListeningMode && (
-          <div className="rounded-xl bg-slate-900/90 border border-slate-800 px-3.5 py-2 text-xs md:text-sm text-slate-300 flex flex-wrap items-center justify-between gap-2">
-            <span>
-              🎧 <strong className="text-sky-300">자막 가리기 모드:</strong>{' '}
-              문장을 클릭하면 바로 재생되며, 옆의{' '}
-              <strong className="text-white">눈(👁) 아이콘</strong>을 누르면
-              해당 한 줄만 선명하게 확인할 수 있습니다.
-            </span>
+          <div className="flex items-center gap-2">
+            {subtitleStage === 1 && !homeworkListeningMode && (
+              <span className="hidden lg:inline text-[11px] text-slate-400">
+                🎧 문장 클릭 시 재생 · 👁 눈 아이콘으로 한 줄만 확인
+              </span>
+            )}
+            <button
+              type="button"
+              onClick={() => setAutoScroll((v) => !v)}
+              className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-lg font-bold border transition ${
+                autoScroll
+                  ? 'bg-sky-500/15 border-sky-400/40 text-sky-200'
+                  : 'bg-slate-900 border-slate-800 text-slate-400 hover:text-slate-200'
+              }`}
+            >
+              <ArrowDownCircle className="w-3.5 h-3.5" />
+              <span>자동 스크롤 {autoScroll ? 'ON' : 'OFF'}</span>
+            </button>
           </div>
-        )}
+        </div>
       </div>
 
       {/* Scrollable Chronological Script List */}

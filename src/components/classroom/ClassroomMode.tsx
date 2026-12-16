@@ -274,7 +274,7 @@ export const ClassroomMode: React.FC<ClassroomModeProps> = ({ lesson }) => {
           </div>
 
           {/* Centered Fixed Video Frame (compact height so video + transcript are always visible together) */}
-          <div className="max-w-[360px] sm:max-w-[440px] lg:max-w-[480px] mx-auto w-full">
+          <div className="max-w-[300px] sm:max-w-[340px] lg:max-w-[380px] mx-auto w-full">
             <YouTubeStage
               containerRef={player.containerRef}
               videoId={lesson.youtubeId}
