@@ -1,4 +1,5 @@
 import { FRIENDS_HALLOWEEN_PRESET } from '../data/friendsHalloweenPreset';
+import { FRIENDS_KATIE_PRESET } from '../data/friendsKatiePreset';
 import type {
   GrammarHighlight,
   LessonData,
@@ -297,6 +298,13 @@ export function loadLessonFromStorage(): LessonData {
         ...result.lesson,
         vocabulary: FRIENDS_HALLOWEEN_PRESET.vocabulary,
       };
+    }
+    // Auto-upgrade cached Friends Katie preset when updated in repo
+    if (
+      result.lesson.id === FRIENDS_KATIE_PRESET.id &&
+      result.lesson.updatedAt !== FRIENDS_KATIE_PRESET.updatedAt
+    ) {
+      return FRIENDS_KATIE_PRESET;
     }
     return result.lesson;
   } catch {

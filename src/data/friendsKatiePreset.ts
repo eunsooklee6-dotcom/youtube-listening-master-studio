@@ -821,5 +821,5 @@ export const FRIENDS_KATIE_PRESET: LessonData = {
     classCode: 'M2-FRIENDS-KATIE',
     requireDictation: true,
   },
-  updatedAt: '2026-12-16T00:45:00.000Z',
+  updatedAt: '2026-12-17T13:25:00.000Z',
 };
