@@ -104,7 +104,7 @@ export const FRIENDS_KATIE_PRESET: LessonData = {
       id: 'k-line-06',
       start: 39.5,
       end: 45.5,
-      speaker: 'Joey & Chandler',
+      speaker: 'Joey & Monica',
       english:
         "She's hurting me! — I know what you need. You need a bodyguard!",
       korean:
@@ -133,22 +133,17 @@ export const FRIENDS_KATIE_PRESET: LessonData = {
       id: 'k-line-07',
       start: 45.5,
       end: 53.0,
-      speaker: 'Ross & Chandler',
+      speaker: 'Monica & Chandler',
       english:
-        "Hey, Ross! What has Ben been doing after preschool? — Joey is having a problem with a little girl who's beating him up.",
+        "Hey, Ross, what is Ben doing after preschool? — Joey is having a problem with a little girl who's beating him up.",
       korean:
-        '야 로스! 벤이 유치원 끝나고 요즘 뭐 하고 지내? — 조이가 자기보다 작은 여자애한테 두들겨 맞는 중이거든.',
+        '야 로스, 벤이 유치원 끝나고 뭐 해? — 조이가 자기보다 작은 여자애한테 두들겨 맞는 중이거든.',
       isCoreGrammar: true,
-      grammarTag: '주격 관계대명사 who & 현재완료 진행형',
-      grammarFormula: 'has/have been + -ing (~해 오고 있다) / 선행사(사람) + who + 동사',
+      grammarTag: '주격 관계대명사 who & 현재진행형',
+      grammarFormula: '선행사(사람) + who + 동사 ~',
       grammarExplanation:
         '"a little girl"이라는 사람 선행사를 주격 관계대명사 who가 받아서 "자기를 때리는 어린 여자아이"로 꾸며주고 있습니다.',
       grammarHighlights: [
-        {
-          phrase: 'has Ben been doing',
-          label: '현재완료 진행형',
-          color: 'emerald',
-        },
         {
           phrase: "a little girl who's beating him up",
           label: '주격 관계대명사 who',
@@ -191,9 +186,9 @@ export const FRIENDS_KATIE_PRESET: LessonData = {
       end: 77.0,
       speaker: 'Joey & Katie',
       english:
-        'You know, breadstick fangs are always funny. — No, you make them funny!',
+        "You know, breadstick fangs are always funny. — No, you make them funny. You're the funny one!",
       korean:
-        '있잖아, 브레드스틱 송곳니 장난은 언제나 웃기지. — 아니야, 네가 하니까 웃긴 거야!',
+        '있잖아, 브레드스틱 송곳니 장난은 언제나 웃기지. — 아니야, 네가 하니까 웃긴 거야. 네가 웃긴 거지!',
       isCoreGrammar: true,
       grammarTag: '사역동사/5형식 make + 목적어 + 형용사',
       grammarFormula: 'make + 목적어 + 형용사 (~을 ...하게 만들다)',
@@ -276,12 +271,12 @@ export const FRIENDS_KATIE_PRESET: LessonData = {
     {
       id: 'k-line-14',
       start: 127.0,
-      end: 133.5,
-      speaker: 'Chandler & Joey',
+      end: 135.0,
+      speaker: 'Rachel & Joey',
       english:
-        "You look... you look big! — Thanks, I've been working out! Hey, listen, is it obvious I'm wearing six sweaters?",
+        "You look... you look big! — Thanks, I've been working out! Hey, listen, is it obvious that I'm wearing six sweaters? — Yeah, but it's not obvious why.",
       korean:
-        '너... 덩치가 커 보인다! — 고마워, 요즘 운동 좀 했거든! 야, 근데 나 스웨터 6개 껴입은 거 티 나냐?',
+        '너... 덩치가 커 보인다! — 고마워, 요즘 운동 좀 했거든! 야, 근데 나 스웨터 6개 껴입은 거 티 나? — 응, 티 나는데 왜 입었는진 모르겠네.',
       isCoreGrammar: true,
       grammarTag: '현재완료 진행형 (have been + -ing)',
       grammarFormula: 'have been + 동사-ing (과거부터 지금까지 계속 ~하고 있다)',
@@ -304,7 +299,7 @@ export const FRIENDS_KATIE_PRESET: LessonData = {
     },
     {
       id: 'k-line-15',
-      start: 133.5,
+      start: 135.0,
       end: 141.0,
       speaker: 'Joey',
       english:
@@ -323,7 +318,7 @@ export const FRIENDS_KATIE_PRESET: LessonData = {
     {
       id: 'k-line-16',
       start: 141.0,
-      end: 149.0,
+      end: 150.0,
       speaker: 'Joey',
       english:
         "I mean, if she hits me when she's happy, can you imagine how hard she's gonna hit me when I tell her I'm taking away the Joey love?",
@@ -350,16 +345,15 @@ export const FRIENDS_KATIE_PRESET: LessonData = {
       ],
     },
 
-    // 2:45–3:10 Friends defend Joey, Rachel gets kicked
+    // 2:45–3:45 Katie vs Rachel fight
     {
       id: 'k-line-17',
       start: 165.0,
       end: 173.0,
-      speaker: 'Katie & Ross',
-      english:
-        'Did Joey tell you to say that? You guys are too much! — Oh, yeah, you know what I gotta do.',
+      speaker: 'Katie',
+      english: 'Oh, ow! Did Joey tell you to say that? You guys are too much!',
       korean:
-        '조이가 너희한테 그렇게 말하라고 시켰니? 너희 정말 너무한다! — 아, 그래, 나도 내가 해야 할 일은 알지.',
+        '어머, 아야! 조이가 너한테 그렇게 말하라고 시켰니? 너희 진짜 너무한다!',
       isCoreGrammar: true,
       grammarTag: '5형식 tell + 목적어 + to부정사',
       grammarFormula: 'tell + 목적어 + to + 동사원형 (~에게 ...하라고 말하다)',
@@ -376,23 +370,40 @@ export const FRIENDS_KATIE_PRESET: LessonData = {
     {
       id: 'k-line-18',
       start: 173.0,
-      end: 181.0,
-      speaker: 'Rachel & Katie',
+      end: 180.0,
+      speaker: 'Rachel',
       english:
-        "I think you're the one who's too much! — Oh, Joey has the nicest friends!",
+        "Whoa! You know what, Katie? I gotta tell you, I think you are the one who is too much!",
       korean:
-        '내가 보기엔 네가 너무한 것 같은데! — 어머, 조이는 세상에서 제일 착한 친구들을 뒀구나!',
+        '워! 있잖아 케이티? 솔직히 말해서, 내가 보기엔 네가 제일 너무한 것 같은데!',
       isCoreGrammar: true,
-      grammarTag: '주격 관계대명사 & 최상급 (the nicest)',
-      grammarFormula: 'the one + who + 동사 / the + 형용사-est (가장 ~한)',
+      grammarTag: '주격 관계대명사 who',
+      grammarFormula: '선행사(the one) + who + 동사 ~',
       grammarExplanation:
-        'the one을 선행사로 받는 주격 관계대명사 who와, "가장 착한/멋진"을 뜻하는 최상급 the nicest가 함께 쓰였습니다.',
+        'the one을 선행사로 받는 주격 관계대명사 who가 와서 "너무 심한 사람"이라는 의미를 만듭니다.',
       grammarHighlights: [
         {
-          phrase: "the one who's too much",
+          phrase: 'the one who is too much',
           label: '주격 관계대명사 who',
           color: 'sky',
         },
+      ],
+    },
+    {
+      id: 'k-line-19',
+      start: 180.0,
+      end: 192.0,
+      speaker: 'Katie & Rachel',
+      english:
+        'Oh, Joey has the nicest friends! — Oh, and the nicest girlfriend!',
+      korean:
+        '어머, 조이는 세상에서 제일 착한 친구들을 뒀구나! — 오, 그리고 제일 착한 여자친구도 뒀지!',
+      isCoreGrammar: true,
+      grammarTag: '최상급 (the + 형용사-est)',
+      grammarFormula: 'the + 형용사-est (가장 ~한)',
+      grammarExplanation:
+        '"nice → the nicest(가장 친절한/착한)" 최상급 표현이 이어지며 서로를 비꼬며 때리는 장면입니다.',
+      grammarHighlights: [
         {
           phrase: 'the nicest friends',
           label: '최상급 the -est',
@@ -401,24 +412,25 @@ export const FRIENDS_KATIE_PRESET: LessonData = {
       ],
     },
     {
-      id: 'k-line-19',
-      start: 181.0,
-      end: 190.0,
-      speaker: 'Rachel',
-      english: 'And the nicest girlfriend!',
-      korean: '(케이티에게 맞은 뒤 비꼬며) 그리고 제일 착한 여자친구도 뒀지!',
+      id: 'k-line-20',
+      start: 192.0,
+      end: 197.0,
+      speaker: 'Katie & Rachel',
+      english: "You're so sweet! — Oh, you're so sweet!",
+      korean: '너 정말 상냥하구나! — 어머, 너야말로 정말 상냥하네!',
       isCoreGrammar: false,
     },
     {
-      id: 'k-line-20',
-      start: 195.0,
-      end: 205.0,
-      speaker: 'Rachel',
-      english: "Joey! She just kicked me! Huh, aren't you gonna do something?",
+      id: 'k-line-21',
+      start: 197.0,
+      end: 205.5,
+      speaker: 'Katie & Joey',
+      english:
+        "Ow! Joey, she just kicked me! — Huh. — Well, aren't you gonna do something?",
       korean:
-        '조이! 얘가 방금 나 걷어찼어! 어, 너 뭐라도 좀 안 할 거야?',
+        '아야! 조이, 얘가 방금 나 걷어찼어! — 어. — 저기, 너 뭐라도 좀 안 할 거야?',
       isCoreGrammar: true,
-      grammarTag: '부정의문문 (Aren\'t you ~?)',
+      grammarTag: "부정의문문 (Aren't you ~?)",
       grammarFormula: "Aren't you going to + 동사원형? (~하지 않을 거니?)",
       grammarExplanation:
         '상대방에게 놀라거나 따지듯 물을 때 부정의문문(Aren\'t you ~?)을 사용합니다.',
@@ -438,22 +450,23 @@ export const FRIENDS_KATIE_PRESET: LessonData = {
       ],
     },
     {
-      id: 'k-line-21',
-      start: 205.0,
+      id: 'k-line-22',
+      start: 205.5,
       end: 225.0,
-      speaker: 'Rachel & Joey',
+      speaker: 'Katie & Joey',
       english:
-        "You'd better do something, or I'm gonna walk out that door right now! — Well, are you gonna kick me?",
+        "You better do something, or I'm gonna walk out that door right now! — Well, are you gonna?",
       korean:
-        '당장 뭐라도 하는 게 좋을 걸, 안 그러면 나 지금 당장 저 문으로 나가버릴 거야! — 음... 혹시 너도 나 걷어찰 거야?',
+        '당장 뭐라도 하는 게 좋을 걸, 안 그러면 나 지금 당장 저 문으로 나가버릴 거야! — 음... 진짜 갈 거야?',
       isCoreGrammar: true,
       grammarTag: 'had better + 동사원형 & or (~하지 않으면)',
-      grammarFormula: "had better + 동사원형 (~하는 편이 낫다) / ~, or ... (그렇지 않으면 ...)",
+      grammarFormula:
+        'had better + 동사원형 (~하는 편이 낫다) / ~, or ... (그렇지 않으면 ...)',
       grammarExplanation:
-        '"had better + 동사원형"은 강한 충고·경고("~하는 게 좋을 거야")를 나타내고, 뒤에 쉼표 + or가 이어지면 "그렇지 않으면 ~할 거다"라는 뜻이 됩니다.',
+        '"(had) better + 동사원형"은 강한 충고·경고("~하는 게 좋을 거야")를 나타내고, 뒤에 쉼표 + or가 이어지면 "그렇지 않으면 ~할 거다"라는 뜻이 됩니다.',
       grammarHighlights: [
         {
-          phrase: "You'd better do something, or",
+          phrase: 'better do something, or',
           label: 'had better ~, or ...',
           color: 'amber',
         },
@@ -534,8 +547,8 @@ export const FRIENDS_KATIE_PRESET: LessonData = {
       phonetic: '[ˈpriːskuːl] 프리스쿨',
       partOfSpeech: '명사',
       meaning: '유치원, 미취학 아동 보육원',
-      example: 'What has Ben been doing after preschool?',
-      exampleKorean: '벤이 유치원 끝나고 요즘 뭐 하고 지내?',
+      example: 'Hey, Ross, what is Ben doing after preschool?',
+      exampleKorean: '야 로스, 벤이 유치원 끝나고 뭐 해?',
       lineId: 'k-line-07',
     },
     {
@@ -674,9 +687,9 @@ export const FRIENDS_KATIE_PRESET: LessonData = {
       phonetic: '[kɪk] 킥',
       partOfSpeech: '동사',
       meaning: '발로 차다, 걷어차다',
-      example: 'Joey! She just kicked me!',
-      exampleKorean: '조이! 얘가 방금 나 걷어찼어!',
-      lineId: 'k-line-20',
+      example: 'Ow! Joey, she just kicked me!',
+      exampleKorean: '아야! 조이, 얘가 방금 나 걷어찼어!',
+      lineId: 'k-line-21',
     },
     {
       id: 'kv-22',
@@ -684,9 +697,9 @@ export const FRIENDS_KATIE_PRESET: LessonData = {
       phonetic: '[hæd ˈbetər] 해드 베러',
       partOfSpeech: '조동사구',
       meaning: '~하는 편이 낫다, ~하는 게 좋을 것이다',
-      example: "You'd better do something, or I'm gonna walk out that door right now!",
+      example: "You better do something, or I'm gonna walk out that door right now!",
       exampleKorean: '뭐라도 하는 게 좋을 걸, 안 그러면 나 지금 당장 나가버릴 거야!',
-      lineId: 'k-line-21',
+      lineId: 'k-line-22',
     },
   ],
   quizzes: [
@@ -769,10 +782,10 @@ export const FRIENDS_KATIE_PRESET: LessonData = {
     {
       id: 'kq-6',
       type: 'grammar',
-      lineId: 'k-line-21',
+      lineId: 'k-line-22',
       question: '[문법] "뭐라도 하는 게 좋을 걸, 안 그러면 나 나갈 거야!"에서 빈칸에 알맞은 말은?',
       sentence:
-        "You'd ( _____ ) do something, ( _____ ) I'm gonna walk out that door right now!",
+        "You ( _____ ) do something, ( _____ ) I'm gonna walk out that door right now!",
       options: [
         'rather — and',
         'better — or',
