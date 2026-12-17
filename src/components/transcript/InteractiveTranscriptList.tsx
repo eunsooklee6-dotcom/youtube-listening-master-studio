@@ -236,46 +236,34 @@ export const InteractiveTranscriptList: React.FC<
     <section className="rounded-3xl bg-slate-900/95 border border-slate-800 shadow-2xl flex flex-col overflow-hidden h-full">
       {/* Sticky Header: 3-Stage Toggle + Filters + Auto-Scroll */}
       <div className="p-3.5 md:p-4 bg-slate-950/90 border-b border-slate-800 space-y-3">
-        {/* 3-Stage Viewing Toggle (or Homework Step 1 Focus Header) */}
-        {homeworkListeningMode ? (
-          <div className="flex flex-wrap items-center justify-between gap-2 px-3 py-2 rounded-xl bg-sky-500/10 border border-sky-400/30 text-xs md:text-sm">
-            <span className="font-extrabold text-sky-200 flex items-center gap-2">
-              <EyeOff className="w-4 h-4 text-sky-400 shrink-0" />
-              과제 1단계 · 집중 듣기 (자막 블러 모드)
-            </span>
-            <span className="text-slate-300">
-              문장 클릭: 바로 듣기 · 👁 눈 아이콘: 해당 줄만 살짝 확인
-            </span>
-          </div>
-        ) : (
-          <div className="grid grid-cols-3 gap-2">
-            {STAGES.map((item) => {
-              const active = subtitleStage === item.id;
-              return (
-                <button
-                  key={item.id}
-                  type="button"
-                  onClick={() => onChangeStage(item.id)}
-                  className={`flex flex-col sm:flex-row items-center justify-center gap-1.5 px-2.5 py-2.5 md:py-3 rounded-xl font-extrabold text-xs md:text-sm lg:text-base border-2 transition-all ${
-                    active
-                      ? item.id === 1
-                        ? 'bg-slate-800 border-slate-400 text-white shadow'
-                        : item.id === 2
-                        ? 'bg-sky-500/20 border-sky-400 text-sky-100 shadow-glow'
-                        : 'bg-amber-500/20 border-amber-400 text-amber-100 shadow-glow-amber'
-                      : 'bg-slate-900/80 border-slate-800 text-slate-400 hover:text-slate-200 hover:border-slate-700'
-                  }`}
-                >
-                  {item.icon}
-                  <span className="hidden xl:inline px-1.5 py-0.5 rounded bg-black/30 text-[11px] font-mono">
-                    {item.short}
-                  </span>
-                  <span className="truncate">{item.label}</span>
-                </button>
-              );
-            })}
-          </div>
-        )}
+        {/* 3-Stage Viewing Toggle */}
+        <div className="grid grid-cols-3 gap-2">
+          {STAGES.map((item) => {
+            const active = subtitleStage === item.id;
+            return (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => onChangeStage(item.id)}
+                className={`flex flex-col sm:flex-row items-center justify-center gap-1.5 px-2.5 py-2.5 md:py-3 rounded-xl font-extrabold text-xs md:text-sm lg:text-base border-2 transition-all ${
+                  active
+                    ? item.id === 1
+                      ? 'bg-slate-800 border-slate-400 text-white shadow'
+                      : item.id === 2
+                      ? 'bg-sky-500/20 border-sky-400 text-sky-100 shadow-glow'
+                      : 'bg-amber-500/20 border-amber-400 text-amber-100 shadow-glow-amber'
+                    : 'bg-slate-900/80 border-slate-800 text-slate-400 hover:text-slate-200 hover:border-slate-700'
+                }`}
+              >
+                {item.icon}
+                <span className="hidden xl:inline px-1.5 py-0.5 rounded bg-black/30 text-[11px] font-mono">
+                  {item.short}
+                </span>
+                <span className="truncate">{item.label}</span>
+              </button>
+            );
+          })}
+        </div>
 
         {/* Sub-toolbar: Filter + Auto-Scroll + Stage 1 Hint */}
         <div className="flex flex-wrap items-center justify-between gap-2 text-xs md:text-sm">
@@ -331,7 +319,7 @@ export const InteractiveTranscriptList: React.FC<
         </div>
 
         {/* Helpful contextual guide banner */}
-        {subtitleStage === 1 && !homeworkListeningMode && (
+        {subtitleStage === 1 && (
           <div className="rounded-xl bg-slate-900/90 border border-slate-800 px-3.5 py-2 text-xs md:text-sm text-slate-300 flex flex-wrap items-center justify-between gap-2">
             <span>
               🎧 <strong className="text-sky-300">자막 가리기 모드:</strong>{' '}

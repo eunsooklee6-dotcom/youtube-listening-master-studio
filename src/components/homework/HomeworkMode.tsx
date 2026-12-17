@@ -27,6 +27,7 @@ import type {
   PlaybackMode,
   PlaybackSpeed,
   QuizItem,
+  SubtitleStage,
   TranscriptLine,
 } from '../../types/lesson';
 import { useYouTubePlayer } from '../../hooks/useYouTubePlayer';
@@ -202,6 +203,7 @@ export const HomeworkMode: React.FC<HomeworkModeProps> = ({ lesson }) => {
   const [selectedLineId, setSelectedLineId] = useState<string>(
     lesson.transcript[0]?.id ?? ''
   );
+  const [subtitleStage, setSubtitleStage] = useState<SubtitleStage>(1);
   const [playbackMode, setPlaybackMode] = useState<PlaybackMode>('continuous');
   const [playbackSpeed, setPlaybackSpeed] = useState<PlaybackSpeed>(1);
   const [heardLineIds, setHeardLineIds] = useState<Set<string>>(
@@ -977,7 +979,7 @@ export const HomeworkMode: React.FC<HomeworkModeProps> = ({ lesson }) => {
           {step === 1 && (
             <CurrentLineBanner
               line={activeLine}
-              subtitleStage={1}
+              subtitleStage={subtitleStage}
               isPlaying={player.isPlaying}
             />
           )}
@@ -1237,9 +1239,9 @@ export const HomeworkMode: React.FC<HomeworkModeProps> = ({ lesson }) => {
               lines={lesson.transcript}
               activeLineId={activeLine?.id ?? null}
               isPlaying={player.isPlaying}
-              subtitleStage={1}
+              subtitleStage={subtitleStage}
               playbackMode={playbackMode}
-              onChangeStage={() => {}}
+              onChangeStage={setSubtitleStage}
               onSelectLine={handleSelectLine}
               largeScreen={false}
               heardLineIds={heardLineIds}
