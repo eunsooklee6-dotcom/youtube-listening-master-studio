@@ -162,17 +162,22 @@ export const FRIENDS_KATIE_PRESET: LessonData = {
       id: 'k-line-08',
       start: 53.0,
       end: 60.5,
-      speaker: 'Monica',
+      speaker: 'Rachel',
       english:
-        "Honey, I know this must be really, really difficult for you, and I'm sorry.",
+        "Aww, Joey, come here. Look, honey, I know this must be really, really difficult for you, and I— Oh, I'm sorry. Am I hurting you?",
       korean:
-        '얘야, 이게 너한테 정말 많이 힘들 거라는 거 알아. 정말 미안해.',
+        '어구 조이, 이리 와 봐. 자기야, 이게 너한테 정말 많이 힘들 거라는 거 알아, 근데— (조이 팔을 살짝 톡 치며) 어머 미안해. 내가 너 아프게 했니?',
       isCoreGrammar: false,
       linkingPoints: [
         {
           written: 'must be',
           spoken: '머스 비 [mʌs biː]',
           tip: 'must 끝의 t가 뒤의 자음 b 앞에서 탈락해 "머스 비"처럼 들립니다.',
+        },
+        {
+          written: 'hurting you',
+          spoken: '허링 유 / 허팅 유',
+          tip: '아프게 하고 있는지 장난스럽게 묻는 억양에 집중해 들어보세요.',
         },
       ],
     },
