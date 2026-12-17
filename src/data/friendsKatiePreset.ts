@@ -29,7 +29,7 @@ export const FRIENDS_KATIE_PRESET: LessonData = {
     {
       id: 'k-line-02',
       start: 7.0,
-      end: 15.0,
+      end: 15.5,
       speaker: 'Katie & Joey',
       english:
         'Hey, where are we going to lunch? — I was thinking maybe Chinese food? — Oh, I love Chinese! How did you know I love Chinese?!',
@@ -46,8 +46,8 @@ export const FRIENDS_KATIE_PRESET: LessonData = {
     },
     {
       id: 'k-line-03',
-      start: 14.0,
-      end: 21.5,
+      start: 15.5,
+      end: 22.0,
       speaker: 'Rachel',
       english:
         'She is so cute! You could fit her right in your little pocket.',
@@ -64,8 +64,8 @@ export const FRIENDS_KATIE_PRESET: LessonData = {
     },
     {
       id: 'k-line-04',
-      start: 21.5,
-      end: 29.0,
+      start: 22.0,
+      end: 30.5,
       speaker: 'Joey & Monica',
       english:
         "I don't know. I mean, I like her a lot, and she's really nice, but... — But what?",
@@ -75,7 +75,7 @@ export const FRIENDS_KATIE_PRESET: LessonData = {
     },
     {
       id: 'k-line-05',
-      start: 29.0,
+      start: 30.5,
       end: 39.5,
       speaker: 'Joey',
       english:
@@ -110,7 +110,7 @@ export const FRIENDS_KATIE_PRESET: LessonData = {
     {
       id: 'k-line-06',
       start: 39.5,
-      end: 45.5,
+      end: 46.5,
       speaker: 'Joey & Monica',
       english:
         "She's hurting me! — I know what you need. You need a bodyguard!",
@@ -138,8 +138,8 @@ export const FRIENDS_KATIE_PRESET: LessonData = {
     },
     {
       id: 'k-line-07',
-      start: 45.5,
-      end: 53.0,
+      start: 46.5,
+      end: 54.5,
       speaker: 'Monica & Chandler',
       english:
         "Hey, Ross, what is Ben doing after preschool? — Joey is having a problem with a little girl who's beating him up.",
@@ -160,8 +160,8 @@ export const FRIENDS_KATIE_PRESET: LessonData = {
     },
     {
       id: 'k-line-08',
-      start: 53.0,
-      end: 60.5,
+      start: 54.5,
+      end: 62.5,
       speaker: 'Rachel',
       english:
         "Aww, Joey, come here. Look, honey, I know this must be really, really difficult for you, and I— Oh, I'm sorry. Am I hurting you?",
@@ -185,8 +185,8 @@ export const FRIENDS_KATIE_PRESET: LessonData = {
     // 1:01–1:24 Breadstick fangs & laughing
     {
       id: 'k-line-09',
-      start: 61.0,
-      end: 68.0,
+      start: 62.5,
+      end: 69.5,
       speaker: 'Katie',
       english: "You were so funny with that waiter! You're such a nut!",
       korean: '방금 웨이터한테 한 거 진짜 웃겼어! 너 완전 엉뚱하구나!',
@@ -194,8 +194,8 @@ export const FRIENDS_KATIE_PRESET: LessonData = {
     },
     {
       id: 'k-line-10',
-      start: 68.0,
-      end: 77.0,
+      start: 69.5,
+      end: 81.0,
       speaker: 'Joey & Katie',
       english:
         "You know, breadstick fangs are always funny. — No, you make them funny. You're the funny one!",
@@ -289,7 +289,7 @@ export const FRIENDS_KATIE_PRESET: LessonData = {
     {
       id: 'k-line-14',
       start: 127.0,
-      end: 135.0,
+      end: 136.5,
       speaker: 'Rachel & Joey',
       english:
         "You look... you look big! — Thanks, I've been working out! Hey, listen, is it obvious that I'm wearing six sweaters? — Yeah, but it's not obvious why.",
@@ -317,8 +317,8 @@ export const FRIENDS_KATIE_PRESET: LessonData = {
     },
     {
       id: 'k-line-15',
-      start: 135.0,
-      end: 141.0,
+      start: 136.5,
+      end: 142.0,
       speaker: 'Joey',
       english:
         "Well, look, I'm breaking up with Katie, so I had to put on some extra padding, you know?",
@@ -335,8 +335,8 @@ export const FRIENDS_KATIE_PRESET: LessonData = {
     },
     {
       id: 'k-line-16',
-      start: 141.0,
-      end: 150.0,
+      start: 142.0,
+      end: 152.0,
       speaker: 'Joey',
       english:
         "I mean, if she hits me when she's happy, can you imagine how hard she's gonna hit me when I tell her I'm taking away the Joey love?",
@@ -367,7 +367,7 @@ export const FRIENDS_KATIE_PRESET: LessonData = {
     {
       id: 'k-line-17',
       start: 165.0,
-      end: 173.0,
+      end: 172.0,
       speaker: 'Katie',
       english: 'Oh, ow! Did Joey tell you to say that? You guys are too much!',
       korean:
@@ -387,8 +387,8 @@ export const FRIENDS_KATIE_PRESET: LessonData = {
     },
     {
       id: 'k-line-18',
-      start: 173.0,
-      end: 180.0,
+      start: 172.0,
+      end: 178.0,
       speaker: 'Rachel',
       english:
         "Whoa! You know what, Katie? I gotta tell you, I think you are the one who is too much!",
@@ -409,8 +409,8 @@ export const FRIENDS_KATIE_PRESET: LessonData = {
     },
     {
       id: 'k-line-19',
-      start: 180.0,
-      end: 192.0,
+      start: 178.0,
+      end: 184.0,
       speaker: 'Katie & Rachel',
       english:
         'Oh, Joey has the nicest friends! — Oh, and the nicest girlfriend!',
@@ -431,8 +431,8 @@ export const FRIENDS_KATIE_PRESET: LessonData = {
     },
     {
       id: 'k-line-20',
-      start: 192.0,
-      end: 197.0,
+      start: 184.0,
+      end: 194.5,
       speaker: 'Katie & Rachel',
       english: "You're so sweet! — Oh, you're so sweet!",
       korean: '너 정말 상냥하구나! — 어머, 너야말로 정말 상냥하네!',
@@ -440,7 +440,7 @@ export const FRIENDS_KATIE_PRESET: LessonData = {
     },
     {
       id: 'k-line-21',
-      start: 197.0,
+      start: 195.0,
       end: 205.5,
       speaker: 'Katie & Joey',
       english:
@@ -821,5 +821,5 @@ export const FRIENDS_KATIE_PRESET: LessonData = {
     classCode: 'M2-FRIENDS-KATIE',
     requireDictation: true,
   },
-  updatedAt: '2026-12-17T13:25:00.000Z',
+  updatedAt: '2026-12-17T13:35:00.000Z',
 };
