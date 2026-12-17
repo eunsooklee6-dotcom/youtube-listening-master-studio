@@ -13,7 +13,7 @@ import { useYouTubePlayer } from '../../hooks/useYouTubePlayer';
 import { YouTubeStage } from '../player/YouTubeStage';
 import { extractYouTubeId } from '../../utils/youtube';
 import { AiPromptPanel } from './AiPromptPanel';
-import { HomeworkSharePanel } from './HomeworkSharePanel';
+import { ClassroomSharePanel } from './ClassroomSharePanel';
 import { TranscriptEditor } from './TranscriptEditor';
 import { VocabEditor } from './VocabEditor';
 import { QuizEditor } from './QuizEditor';
@@ -298,18 +298,8 @@ export const StudioMode: React.FC<StudioModeProps> = ({
         </div>
       </section>
 
-      {/* Phase 2: Student Homework Share Link & Google Sheets Integration Panel */}
-      <HomeworkSharePanel
-        lesson={lesson}
-        onChangeHomeworkConfig={(homeworkConfig) =>
-          onUpdateLesson({
-            ...lesson,
-            homeworkConfig,
-            updatedAt: new Date().toISOString(),
-          })
-        }
-        onNotify={showNotice}
-      />
+      {/* Student Classroom Mode Share Link Generator */}
+      <ClassroomSharePanel lesson={lesson} onNotify={showNotice} />
 
       {/* AI Semi-Auto Prompt + Batch JSON Apply Panel */}
       <AiPromptPanel

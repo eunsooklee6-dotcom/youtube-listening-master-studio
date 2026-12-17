@@ -1,7 +1,6 @@
 import React from 'react';
 import {
   Clapperboard,
-  ClipboardCheck,
   MonitorPlay,
   Sliders,
 } from 'lucide-react';
@@ -39,11 +38,11 @@ export const TopNav: React.FC<TopNavProps> = ({
           </div>
         </div>
 
-        {/* Student Share Link: Locked to Student Homework + Vocab Only */}
+        {/* Student Share Link: Locked to Classroom Mode Only */}
         {isStudentLinkMode ? (
-          <span className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-violet-600/25 border border-violet-400/40 text-violet-200 font-extrabold text-xs md:text-sm shrink-0">
-            <ClipboardCheck className="w-4 h-4" />
-            <span>학생 과제 전용</span>
+          <span className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-sky-500/20 border border-sky-400/40 text-sky-200 font-extrabold text-xs md:text-sm shrink-0">
+            <MonitorPlay className="w-4 h-4" />
+            <span>학생 공유 수업 모드</span>
           </span>
         ) : (
           <nav className="flex items-center p-1 rounded-2xl bg-slate-900 border border-slate-800 gap-1">
@@ -71,19 +70,6 @@ export const TopNav: React.FC<TopNavProps> = ({
             >
               <Sliders className="w-4 h-4" />
               <span>제작 모드</span>
-            </button>
-
-            <button
-              type="button"
-              onClick={() => onChangeMode('homework')}
-              className={`inline-flex items-center gap-1.5 px-3.5 md:px-5 py-2 md:py-2.5 rounded-xl font-extrabold text-xs md:text-sm transition ${
-                mode === 'homework'
-                  ? 'bg-violet-500 text-white shadow'
-                  : 'text-slate-300 hover:text-white hover:bg-slate-800'
-              }`}
-            >
-              <ClipboardCheck className="w-4 h-4" />
-              <span>과제 모드</span>
             </button>
           </nav>
         )}

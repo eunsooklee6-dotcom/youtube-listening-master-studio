@@ -1,4 +1,4 @@
-export type AppMode = 'classroom' | 'studio' | 'homework';
+export type AppMode = 'classroom' | 'studio';
 
 /**
  * 1: 자막 가리기 (Blur + 개별 눈 아이콘으로 한 줄만 확인)

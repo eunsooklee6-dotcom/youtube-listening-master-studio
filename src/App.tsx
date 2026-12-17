@@ -5,20 +5,17 @@ import {
   loadLessonFromStorage,
   saveLessonToStorage,
 } from './utils/lessonStorage';
-import { parseSharedHomeworkFromUrl } from './utils/shareLink';
+import { parseSharedClassroomFromUrl } from './utils/shareLink';
 import { TopNav } from './components/layout/TopNav';
 import { ClassroomMode } from './components/classroom/ClassroomMode';
 import { StudioMode } from './components/studio/StudioMode';
-import { HomeworkMode } from './components/homework/HomeworkMode';
 
 export const App: React.FC = () => {
-  const [sharedInit] = useState(() => parseSharedHomeworkFromUrl());
+  const [sharedInit] = useState(() => parseSharedClassroomFromUrl());
   const [isStudentLinkMode] = useState<boolean>(() =>
-    Boolean(sharedInit?.isStudentEntry)
+    Boolean(sharedInit?.isSharedClassroomOnly)
   );
-  const [mode, setMode] = useState<AppMode>(() =>
-    sharedInit?.isStudentEntry ? 'homework' : 'classroom'
-  );
+  const [mode, setMode] = useState<AppMode>('classroom');
   const [lesson, setLesson] = useState<LessonData>(() =>
     sharedInit ? sharedInit.lesson : loadLessonFromStorage()
   );
@@ -47,7 +44,7 @@ export const App: React.FC = () => {
       />
 
       <main className="flex-1">
-        {!isStudentLinkMode && mode === 'classroom' && (
+        {(isStudentLinkMode || mode === 'classroom') && (
           <ClassroomMode lesson={lesson} />
         )}
         {!isStudentLinkMode && mode === 'studio' && (
@@ -55,12 +52,6 @@ export const App: React.FC = () => {
             lesson={lesson}
             onUpdateLesson={setLesson}
             onResetPreset={handleResetPreset}
-          />
-        )}
-        {(isStudentLinkMode || mode === 'homework') && (
-          <HomeworkMode
-            lesson={lesson}
-            isStudentLinkMode={isStudentLinkMode}
           />
         )}
       </main>

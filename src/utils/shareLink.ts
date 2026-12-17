@@ -633,7 +633,7 @@ export interface ShareLinkResult {
  * - Uses compact tuple + LZ-URI compression inside `location.hash` (#hw=...) for custom lessons
  *   so it never hits server HTTP URL length limits.
  */
-export function buildHomeworkShareLink(
+export function buildClassroomShareLink(
   lesson: LessonData,
   baseOriginPath?: string
 ): ShareLinkResult {
@@ -645,17 +645,8 @@ export function buildHomeworkShareLink(
   const presetKey = matchBuiltinPresetKey(lesson);
   if (presetKey) {
     const params = new URLSearchParams();
-    params.set('mode', 'homework');
+    params.set('mode', 'classroom');
     params.set('preset', presetKey);
-    if (lesson.homeworkConfig?.classCode?.trim()) {
-      params.set('cls', lesson.homeworkConfig.classCode.trim());
-    }
-    if (lesson.homeworkConfig?.dueDate?.trim()) {
-      params.set('due', lesson.homeworkConfig.dueDate.trim());
-    }
-    if (lesson.homeworkConfig?.googleSheetWebhookUrl?.trim()) {
-      params.set('wh', lesson.homeworkConfig.googleSheetWebhookUrl.trim());
-    }
     const url = `${base}?${params.toString()}`;
     return {
       url,
@@ -668,7 +659,7 @@ export function buildHomeworkShareLink(
 
   const compactJson = JSON.stringify(packLesson(lesson));
   const compressed = compressToUri(compactJson);
-  const url = `${base}?mode=homework#hw=${compressed}`;
+  const url = `${base}?mode=classroom#cls=${compressed}`;
   return {
     url,
     strategy: 'compressed-hash',
@@ -679,52 +670,45 @@ export function buildHomeworkShareLink(
 }
 
 /**
- * Parse a student share link on app boot (returns null if no shared homework params exist).
+ * Parse a shared Classroom Mode link on app boot (returns null if no shared params exist).
  */
-export function parseSharedHomeworkFromUrl(): {
+export function parseSharedClassroomFromUrl(): {
   lesson: LessonData;
-  isStudentEntry: boolean;
+  isSharedClassroomOnly: boolean;
 } | null {
   try {
     const params = new URLSearchParams(window.location.search);
     const hash = window.location.hash || '';
 
-    // 1. Compressed hash payload (#hw=...)
-    if (hash.startsWith('#hw=')) {
-      const encoded = hash.slice(4);
+    // 1. Compressed hash payload (#cls=... or legacy #hw=...)
+    const hashPrefix = hash.startsWith('#cls=')
+      ? '#cls='
+      : hash.startsWith('#hw=')
+      ? '#hw='
+      : null;
+    if (hashPrefix) {
+      const encoded = hash.slice(hashPrefix.length);
       const decompressed = decompressFromUri(encoded);
       if (decompressed) {
         const compact = JSON.parse(decompressed) as CompactPayload;
         if (compact && compact.v === 2 && Array.isArray(compact.tr)) {
           return {
             lesson: unpackLesson(compact),
-            isStudentEntry: true,
+            isSharedClassroomOnly: true,
           };
         }
       }
     }
 
-    // 2. Ultra-short Preset ID link (?mode=homework&preset=...)
+    // 2. Ultra-short Preset ID link (?mode=classroom&preset=... or ?preset=...)
     const presetKey = params.get('preset');
     if (presetKey && BUILTIN_PRESETS[presetKey]) {
       const basePreset = BUILTIN_PRESETS[presetKey];
       return {
         lesson: {
           ...basePreset,
-          homeworkConfig: {
-            ...basePreset.homeworkConfig,
-            enabled: true,
-            classCode:
-              params.get('cls') ?? basePreset.homeworkConfig?.classCode ?? '',
-            dueDate:
-              params.get('due') ?? basePreset.homeworkConfig?.dueDate ?? '',
-            googleSheetWebhookUrl:
-              params.get('wh') ??
-              basePreset.homeworkConfig?.googleSheetWebhookUrl ??
-              '',
-          },
         },
-        isStudentEntry: params.get('mode') === 'homework',
+        isSharedClassroomOnly: params.get('mode') === 'classroom',
       };
     }
 
