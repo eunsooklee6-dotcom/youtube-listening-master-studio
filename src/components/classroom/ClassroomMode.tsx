@@ -339,40 +339,6 @@ export const ClassroomMode: React.FC<ClassroomModeProps> = ({ lesson }) => {
               }}
               onToggleFullscreen={handleToggleFullscreen}
             />
-
-            {/* Quick Jump Chips for Core Grammar Sentences */}
-            {coreGrammarLines.length > 0 && (
-              <div className="rounded-2xl bg-slate-900/90 border border-slate-800 p-4 space-y-2.5">
-                <div className="flex items-center justify-between text-xs md:text-sm font-extrabold text-amber-300">
-                  <span className="inline-flex items-center gap-1.5">
-                    <Sparkles className="w-4 h-4" />
-                    핵심 문법 문장 바로가기
-                  </span>
-                  <span className="text-slate-400 font-normal text-xs">
-                    클릭 즉시 해당 문장으로 이동
-                  </span>
-                </div>
-                <div className="flex flex-wrap gap-2">
-                  {coreGrammarLines.map((line, idx) => {
-                    const isCurrent = activeLine?.id === line.id;
-                    return (
-                      <button
-                        key={line.id}
-                        type="button"
-                        onClick={() => handleSelectLine(line)}
-                        className={`px-3 py-1.5 rounded-xl text-xs md:text-sm font-bold border transition ${
-                          isCurrent
-                            ? 'bg-amber-400 border-amber-300 text-slate-950 shadow'
-                            : 'bg-slate-950 border-slate-700 text-slate-200 hover:border-amber-400/60 hover:text-amber-200'
-                        }`}
-                      >
-                        #{idx + 1} {line.grammarTag || '핵심 문법'}
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
-            )}
           </div>
 
           {/* Right Synchronized Full Transcript Column */}
