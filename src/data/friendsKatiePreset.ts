@@ -363,6 +363,26 @@ export const FRIENDS_KATIE_PRESET: LessonData = {
       ],
     },
 
+    // 2:32–2:45 Katie arrives & punches Rachel
+    {
+      id: 'k-line-16b',
+      start: 152.0,
+      end: 165.0,
+      speaker: 'Katie, Joey & Rachel',
+      english:
+        "Hi! — Hey! Hiya! — Hey! Hey, cute jacket! — Oh, thanks! That's so sweet! — Oh! Ow!",
+      korean:
+        '안녕! — 어, 안녕! — 어머, 재킷 너무 귀엽다! — 아, 고마워! 너 정말 다정하다! — 어머! 아야!',
+      isCoreGrammar: false,
+      linkingPoints: [
+        {
+          written: "That's so sweet",
+          spoken: '댓츠 소 스윗 [ðæts soʊ swiːt]',
+          tip: '상대방의 칭찬에 고마워하며 "정말 친절하네/다정하네"라고 답할 때 자주 쓰는 표현입니다.',
+        },
+      ],
+    },
+
     // 2:45–3:45 Katie vs Rachel fight
     {
       id: 'k-line-17',
@@ -821,5 +841,5 @@ export const FRIENDS_KATIE_PRESET: LessonData = {
     classCode: 'M2-FRIENDS-KATIE',
     requireDictation: true,
   },
-  updatedAt: '2026-12-17T13:35:00.000Z',
+  updatedAt: '2026-12-17T13:40:00.000Z',
 };
