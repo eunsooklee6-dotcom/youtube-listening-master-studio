@@ -21,21 +21,28 @@ export const FRIENDS_KATIE_PRESET: LessonData = {
       end: 7.0,
       speaker: 'Joey & Katie',
       english:
-        'Katie, everyone! This is Katie. — So, are you ready to go? — Yeah, sure. Right back there.',
+        'Oh, hey Katie! Everyone, this is Katie. — Hi! — So, are you ready to go? — Yeah, I just gotta run to the bathroom. — Oh, sure, right back there.',
       korean:
-        '케이티, 다들 인사해! 여기는 케이티야. — 자, 갈 준비됐어? — 응, 물론이지. 저 뒤쪽에 있어.',
+        '오, 안녕 케이티! 다들, 여기는 케이티야. — 안녕! — 자, 갈 준비됐어? — 응, 화장실만 잠깐 다녀올게. — 아 물론이지, 바로 저 뒤쪽이야.',
       isCoreGrammar: false,
     },
     {
       id: 'k-line-02',
       start: 7.0,
-      end: 14.0,
-      speaker: 'Friends & Katie',
+      end: 15.0,
+      speaker: 'Katie & Joey',
       english:
-        "Hey, welcome! So, we're thinking maybe Chinese food? — Oh, I love Chinese!",
+        'Hey, where are we going to lunch? — I was thinking maybe Chinese food? — Oh, I love Chinese! How did you know I love Chinese?!',
       korean:
-        '어, 어서 와! 우리 중식 먹을까 생각 중인데 어때? — 우와, 나 중식 완전 좋아해!',
+        '저기, 우리 점심 어디로 먹으러 가? — 중식 어떨까 생각 중이었는데? — 우와, 나 중식 완전 좋아해! 내가 중식 좋아하는 거 어떻게 알았어?!',
       isCoreGrammar: false,
+      linkingPoints: [
+        {
+          written: 'where are we going to',
+          spoken: '웨얼위 거너 [wɛər-ər wi ɡʌ-nə]',
+          tip: 'where are가 빠르게 이어지고 going to가 축약되어 "거너"처럼 들립니다.',
+        },
+      ],
     },
     {
       id: 'k-line-03',
@@ -59,11 +66,11 @@ export const FRIENDS_KATIE_PRESET: LessonData = {
       id: 'k-line-04',
       start: 21.5,
       end: 29.0,
-      speaker: 'Joey',
+      speaker: 'Joey & Monica',
       english:
-        "I don't know. I mean, I like her a lot, and she's really nice, but...",
+        "I don't know. I mean, I like her a lot, and she's really nice, but... — But what?",
       korean:
-        '글쎄, 내 말은 나도 케이티를 엄청 좋아하고 정말 착하긴 한데...',
+        '글쎄, 내 말은 나도 케이티를 엄청 좋아하고 정말 착하긴 한데... — 뭐가?',
       isCoreGrammar: false,
     },
     {
