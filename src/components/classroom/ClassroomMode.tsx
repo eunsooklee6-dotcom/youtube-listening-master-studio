@@ -284,6 +284,13 @@ export const ClassroomMode: React.FC<ClassroomModeProps> = ({ lesson }) => {
               line={activeLine}
               subtitleStage={subtitleStage}
               isPlaying={player.isPlaying}
+              playbackMode={playbackMode}
+              onToggleLoopLine={() =>
+                handleChangePlaybackMode(
+                  playbackMode === 'continuous' ? 'loop-line' : 'continuous'
+                )
+              }
+              onReplayLine={handleReplayCurrentLine}
             />
 
             <YouTubeStage

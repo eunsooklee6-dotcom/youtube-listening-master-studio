@@ -981,6 +981,22 @@ export const HomeworkMode: React.FC<HomeworkModeProps> = ({ lesson }) => {
               line={activeLine}
               subtitleStage={subtitleStage}
               isPlaying={player.isPlaying}
+              playbackMode={playbackMode}
+              onToggleLoopLine={() => {
+                if (playbackMode === 'continuous') {
+                  if (activeLine) setSelectedLineId(activeLine.id);
+                  setPlaybackMode('loop-line');
+                } else {
+                  setPlaybackMode('continuous');
+                }
+              }}
+              onReplayLine={() => {
+                const target = activeLine ?? selectedLine;
+                if (target) {
+                  setSelectedLineId(target.id);
+                  player.seekTo(target.start, true);
+                }
+              }}
             />
           )}
 

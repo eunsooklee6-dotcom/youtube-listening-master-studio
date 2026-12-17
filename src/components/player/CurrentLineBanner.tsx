@@ -1,7 +1,8 @@
 import React, { useEffect, useState } from 'react';
-import { Eye, EyeOff, Sparkles, Volume2 } from 'lucide-react';
+import { Eye, EyeOff, Repeat, RotateCcw, Sparkles, Volume2 } from 'lucide-react';
 import type {
   GrammarHighlight,
+  PlaybackMode,
   SubtitleStage,
   TranscriptLine,
 } from '../../types/lesson';
@@ -11,6 +12,9 @@ interface CurrentLineBannerProps {
   line: TranscriptLine | null;
   subtitleStage: SubtitleStage;
   isPlaying: boolean;
+  playbackMode: PlaybackMode;
+  onToggleLoopLine: () => void;
+  onReplayLine: () => void;
   /** Optional: allow peeking in Stage 1 */
   allowStage1Peek?: boolean;
 }
@@ -82,6 +86,9 @@ export const CurrentLineBanner: React.FC<CurrentLineBannerProps> = ({
   line,
   subtitleStage,
   isPlaying,
+  playbackMode,
+  onToggleLoopLine,
+  onReplayLine,
   allowStage1Peek = true,
 }) => {
   const [peeked, setPeeked] = useState(false);
@@ -94,11 +101,14 @@ export const CurrentLineBanner: React.FC<CurrentLineBannerProps> = ({
   if (!line) return null;
 
   const isBlurred = subtitleStage === 1 && !peeked;
+  const isLooping = playbackMode === 'loop-line';
 
   return (
     <div
       className={`rounded-2xl border-2 px-4 py-3.5 transition-all shadow-lg ${
-        subtitleStage === 3 && line.isCoreGrammar
+        isLooping
+          ? 'bg-slate-900/95 border-cyan-400 shadow-glow'
+          : subtitleStage === 3 && line.isCoreGrammar
           ? 'bg-slate-900/95 border-amber-400/60'
           : 'bg-slate-900/95 border-sky-400/50'
       }`}
@@ -121,29 +131,55 @@ export const CurrentLineBanner: React.FC<CurrentLineBannerProps> = ({
           )}
         </div>
 
-        {subtitleStage === 1 && allowStage1Peek && (
+        <div className="flex flex-wrap items-center gap-1.5">
           <button
             type="button"
-            onClick={() => setPeeked((p) => !p)}
-            className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-bold border transition ${
-              peeked
-                ? 'bg-sky-500/20 border-sky-400 text-sky-200'
+            onClick={onReplayLine}
+            title="현재 문장 처음부터 다시 듣기"
+            className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 font-bold text-xs transition"
+          >
+            <RotateCcw className="w-3.5 h-3.5 text-sky-400" />
+            <span>다시 듣기</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={onToggleLoopLine}
+            title="이 문장만 끝없이 반복 재생 켜기/끄기"
+            className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-lg font-extrabold text-xs border transition ${
+              isLooping
+                ? 'bg-cyan-400 border-cyan-300 text-slate-950 shadow'
                 : 'bg-slate-800 hover:bg-slate-700 border-slate-700 text-slate-200'
             }`}
           >
-            {peeked ? (
-              <>
-                <EyeOff className="w-3.5 h-3.5" />
-                <span>가리기</span>
-              </>
-            ) : (
-              <>
-                <Eye className="w-3.5 h-3.5 text-sky-400" />
-                <span>현재 대사 보기</span>
-              </>
-            )}
+            <Repeat className="w-3.5 h-3.5" />
+            <span>{isLooping ? '반복 중 ON' : '이 문장 반복'}</span>
           </button>
-        )}
+
+          {subtitleStage === 1 && allowStage1Peek && (
+            <button
+              type="button"
+              onClick={() => setPeeked((p) => !p)}
+              className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-bold border transition ${
+                peeked
+                  ? 'bg-sky-500/20 border-sky-400 text-sky-200'
+                  : 'bg-slate-800 hover:bg-slate-700 border-slate-700 text-slate-200'
+              }`}
+            >
+              {peeked ? (
+                <>
+                  <EyeOff className="w-3.5 h-3.5" />
+                  <span>가리기</span>
+                </>
+              ) : (
+                <>
+                  <Eye className="w-3.5 h-3.5 text-sky-400" />
+                  <span>현재 대사 보기</span>
+                </>
+              )}
+            </button>
+          )}
+        </div>
       </div>
 
       {/* Live English Line */}
