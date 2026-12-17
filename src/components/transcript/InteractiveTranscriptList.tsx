@@ -3,6 +3,7 @@ import {
   ArrowDownCircle,
   BookOpen,
   CheckCircle2,
+  Download,
   Eye,
   EyeOff,
   Filter,
@@ -232,6 +233,23 @@ export const InteractiveTranscriptList: React.FC<
     });
   };
 
+  const handleDownloadEnglishOnly = () => {
+    const body = lines
+      .map((line) => `${line.speaker}: ${line.english}`)
+      .join('\n\n');
+    const blob = new Blob([`${body}\n`], {
+      type: 'text/plain;charset=utf-8',
+    });
+    const url = URL.createObjectURL(blob);
+    const anchor = document.createElement('a');
+    anchor.href = url;
+    anchor.download = 'english_script.txt';
+    document.body.appendChild(anchor);
+    anchor.click();
+    document.body.removeChild(anchor);
+    URL.revokeObjectURL(url);
+  };
+
   return (
     <section className="rounded-3xl bg-slate-900/95 border border-slate-800 shadow-2xl flex flex-col overflow-hidden h-full">
       {/* Sticky Header: 3-Stage Toggle + Filters + Auto-Scroll */}
@@ -304,18 +322,30 @@ export const InteractiveTranscriptList: React.FC<
             )}
           </div>
 
-          <button
-            type="button"
-            onClick={() => setAutoScroll((v) => !v)}
-            className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg font-bold border transition ${
-              autoScroll
-                ? 'bg-sky-500/15 border-sky-400/40 text-sky-200'
-                : 'bg-slate-900 border-slate-800 text-slate-400 hover:text-slate-200'
-            }`}
-          >
-            <ArrowDownCircle className="w-4 h-4" />
-            <span>자동 스크롤 {autoScroll ? 'ON' : 'OFF'}</span>
-          </button>
+          <div className="flex items-center gap-1.5">
+            <button
+              type="button"
+              onClick={handleDownloadEnglishOnly}
+              title="영어 대사만 텍스트(.txt) 파일로 다운로드"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg font-bold border bg-slate-900 hover:bg-slate-800 border-slate-700 text-emerald-300 transition"
+            >
+              <Download className="w-4 h-4" />
+              <span>영어 대사 다운</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setAutoScroll((v) => !v)}
+              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg font-bold border transition ${
+                autoScroll
+                  ? 'bg-sky-500/15 border-sky-400/40 text-sky-200'
+                  : 'bg-slate-900 border-slate-800 text-slate-400 hover:text-slate-200'
+              }`}
+            >
+              <ArrowDownCircle className="w-4 h-4" />
+              <span>자동 스크롤 {autoScroll ? 'ON' : 'OFF'}</span>
+            </button>
+          </div>
         </div>
 
         {/* Helpful contextual guide banner */}

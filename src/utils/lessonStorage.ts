@@ -333,3 +333,36 @@ export function exportLessonAsJsonFile(lesson: LessonData): void {
   document.body.removeChild(anchor);
   URL.revokeObjectURL(url);
 }
+
+export function exportEnglishTranscriptAsTxt(lesson: LessonData): void {
+  const safeName =
+    lesson.title
+      .replace(/[^\w가-힣\s-]/g, '')
+      .trim()
+      .replace(/\s+/g, '_') || 'youtube-english-script';
+
+  const header = [
+    lesson.title,
+    lesson.subtitle ? lesson.subtitle : '',
+    `YouTube: ${lesson.youtubeUrl}`,
+    '='.repeat(50),
+    '',
+  ]
+    .filter((line, idx) => idx !== 1 || line.length > 0)
+    .join('\n');
+
+  const body = lesson.transcript
+    .map((line) => `${line.speaker}: ${line.english}`)
+    .join('\n\n');
+
+  const content = `${header}${body}\n`;
+  const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const anchor = document.createElement('a');
+  anchor.href = url;
+  anchor.download = `${safeName}_영어대사.txt`;
+  document.body.appendChild(anchor);
+  anchor.click();
+  document.body.removeChild(anchor);
+  URL.revokeObjectURL(url);
+}

@@ -1,7 +1,11 @@
 import React, { useRef } from 'react';
-import { Download, RotateCcw, Upload } from 'lucide-react';
+import { Download, FileText, RotateCcw, Upload } from 'lucide-react';
 import type { LessonData } from '../../types/lesson';
-import { exportLessonAsJsonFile, parseLessonJson } from '../../utils/lessonStorage';
+import {
+  exportEnglishTranscriptAsTxt,
+  exportLessonAsJsonFile,
+  parseLessonJson,
+} from '../../utils/lessonStorage';
 import { FRIENDS_KATIE_PRESET } from '../../data/friendsKatiePreset';
 
 interface ImportExportBarProps {
@@ -55,6 +59,16 @@ export const ImportExportBar: React.FC<ImportExportBarProps> = ({
       >
         <Download className="w-4 h-4" />
         <span>JSON 내보내기</span>
+      </button>
+
+      <button
+        type="button"
+        onClick={() => exportEnglishTranscriptAsTxt(lesson)}
+        className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-extrabold text-sm transition shadow"
+        title="영어 대사만 깔끔한 텍스트(.txt) 파일로 다운로드"
+      >
+        <FileText className="w-4 h-4" />
+        <span>영어 대사 (.txt) 다운</span>
       </button>
 
       <button
