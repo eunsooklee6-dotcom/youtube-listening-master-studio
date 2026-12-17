@@ -188,8 +188,8 @@ export const FRIENDS_KATIE_PRESET: LessonData = {
       start: 61.0,
       end: 68.0,
       speaker: 'Katie',
-      english: "You were so funny with that! Later! You're such a nut!",
-      korean: '방금 그거 진짜 웃겼어! 이따 봐! 너 완전 괴짜(엉뚱이)구나!',
+      english: "You were so funny with that waiter! You're such a nut!",
+      korean: '방금 웨이터한테 한 거 진짜 웃겼어! 너 완전 엉뚱하구나!',
       isCoreGrammar: false,
     },
     {
@@ -215,16 +215,16 @@ export const FRIENDS_KATIE_PRESET: LessonData = {
       ],
     },
 
-    // 1:25–1:53 Joey tries to talk to Katie seriously
+    // 1:25–1:54 Joey tries to talk to Katie seriously
     {
       id: 'k-line-11',
       start: 84.5,
       end: 92.5,
       speaker: 'Joey',
       english:
-        'Look, Katie, listen, we need to talk. Okay? Look, I like you, I really do.',
+        'Look, Katie, listen, we need to talk. Okay? Look, I like you, I really do. I like you a lot.',
       korean:
-        '있잖아, 케이티, 들어봐. 우리 얘기 좀 해야 해. 알겠지? 나 너 좋아해, 정말로 좋아해.',
+        '있잖아, 케이티, 들어봐. 우리 얘기 좀 해야 해. 알겠지? 나 너 좋아해, 정말로 엄청 좋아해.',
       isCoreGrammar: false,
       linkingPoints: [
         {
@@ -240,9 +240,9 @@ export const FRIENDS_KATIE_PRESET: LessonData = {
       end: 101.0,
       speaker: 'Joey',
       english:
-        "Okay, but sometimes when you playfully punch me like that, it feels like someone's hit me with a very tiny, but a very real bat!",
+        "Okay, but sometimes when you playfully punch me like that, it feels like someone's hitting me with a very tiny, but very real bat!",
       korean:
-        '그런데 가끔 네가 그렇게 장난스럽게 날 때릴 때면, 누군가가 아주 작지만 진짜 야구방망이로 날 때린 것 같은 느낌이 들어!',
+        '그런데 가끔 네가 그렇게 장난스럽게 날 때릴 때면, 누군가가 아주 작지만 진짜 야구방망이로 날 때리는 것 같은 느낌이 들어!',
       isCoreGrammar: true,
       grammarTag: '접속사 when & feel like + 절',
       grammarFormula: 'when + 주어 + 동사 (~할 때) / feel like + 주어 + 동사 (~인 것처럼 느껴지다)',
@@ -255,7 +255,7 @@ export const FRIENDS_KATIE_PRESET: LessonData = {
           color: 'emerald',
         },
         {
-          phrase: "it feels like someone's hit me",
+          phrase: "it feels like someone's hitting me",
           label: 'feel like + 주어 + 동사',
           color: 'sky',
         },
@@ -264,17 +264,23 @@ export const FRIENDS_KATIE_PRESET: LessonData = {
     {
       id: 'k-line-13',
       start: 101.0,
-      end: 112.0,
-      speaker: 'Katie',
-      english: 'Oh, like I could hurt you! Are you making fun of my size?',
+      end: 114.0,
+      speaker: 'Katie & Joey',
+      english:
+        "Aww, like I could hurt you! Are you making fun of my size? — No, no! — Don't make fun of me because of my size!",
       korean:
-        '어머, 내가 너를 다치게 할 수나 있겠어! 지금 내 키(덩치) 작다고 놀리는 거야?',
+        '어머, 내가 너를 다치게 할 수나 있겠어! 지금 내 키(덩치) 작다고 놀리는 거야? — 아니야, 아니야! — 내 키 작다고 놀리지 마!',
       isCoreGrammar: false,
       linkingPoints: [
         {
           written: 'making fun of',
           spoken: '메이킹 퍼너브 [meɪ-kɪŋ fʌ-nəv]',
           tip: 'fun 끝의 n과 of가 자연스럽게 이어져 "퍼너브(~을 놀리다)"로 들립니다.',
+        },
+        {
+          written: 'because of my size',
+          spoken: '비커저브 마이 사이즈',
+          tip: '명사구(my size) 앞에서는 접속사 because가 아니라 전치사구 because of를 씁니다.',
         },
       ],
     },
