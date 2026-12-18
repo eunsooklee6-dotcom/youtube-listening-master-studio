@@ -393,9 +393,9 @@ export const FRIENDS_HALLOWEEN_PRESET: LessonData = {
       id: 'line-22',
       start: 127.0,
       end: 131.0,
-      speaker: 'Chandler',
-      english: 'Dude, what happened? How is that me?',
-      korean: '이봐, 무슨 일이야? 저게 어떻게 나야?',
+      speaker: 'Joey & Chandler',
+      english: 'Dude, what happened? — How is that me?',
+      korean: '이봐, 무슨 일이야? — 저게 어떻게 나야?',
       isCoreGrammar: false,
     },
     {
@@ -1043,5 +1043,5 @@ export const FRIENDS_HALLOWEEN_PRESET: LessonData = {
     classCode: 'M2-FRIENDS-SYNCED-01',
     requireDictation: true,
   },
-  updatedAt: '2026-12-14T02:35:00.000Z',
+  updatedAt: '2026-12-18T03:55:00.000Z',
 };
