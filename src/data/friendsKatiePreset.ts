@@ -77,11 +77,11 @@ export const FRIENDS_KATIE_PRESET: LessonData = {
       id: 'k-line-05',
       start: 30.5,
       end: 39.5,
-      speaker: 'Joey',
+      speaker: 'Joey & Monica',
       english:
-        "She keeps punching me in that cute, little, sweet way she just did! It's a lot harder than it looks!",
+        "She keeps punching me! — In that cute, little, sweet way she just did! — It's a lot harder than it looks!",
       korean:
-        '방금 했던 것처럼 귀엽고 작고 사랑스러운 척하면서 나를 자꾸 때려! 보기보다 훨씬 세다고!',
+        '그녀가 나를 자꾸 때려! — 방금 했던 것처럼 귀엽고 작고 사랑스러운 방식으로? — 보기보다 훨씬 세다고!',
       isCoreGrammar: true,
       grammarTag: 'keep + -ing & 비교급 강조 (a lot)',
       grammarFormula: 'keep + 동사원형-ing (계속 ~하다) / a lot + 비교급 (훨씬 더 ~한)',
@@ -841,5 +841,5 @@ export const FRIENDS_KATIE_PRESET: LessonData = {
     classCode: 'M2-FRIENDS-KATIE',
     requireDictation: true,
   },
-  updatedAt: '2026-12-17T13:40:00.000Z',
+  updatedAt: '2026-12-18T03:00:00.000Z',
 };
